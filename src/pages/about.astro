@@ -1,10 +1,30 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/about/brook.jpg';
 ---
 
 <Base title="About">
   <div class="prose">
     <h1>About</h1>
+    <Image
+      class="portrait"
+      src={portrait}
+      widths={[280, 476]}
+      sizes="(max-width: 34rem) 100vw, 280px"
+      alt="Brook in a wide-brimmed black hat and sunglasses, in front of carved stone shrines, with a mountain rising above the clouds behind."
+    />
     <p>TBA</p>
   </div>
 </Base>
+
+<style>
+  .portrait {
+    display: block;
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 0 1.5rem;
+  }
+</style>
