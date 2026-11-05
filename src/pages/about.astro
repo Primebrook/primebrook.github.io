@@ -14,7 +14,20 @@ import portrait from '../assets/about/brook.jpg';
       sizes="(max-width: 34rem) 100vw, 280px"
       alt="Brook in a wide-brimmed black hat and sunglasses, in front of carved stone shrines, with a mountain rising above the clouds behind."
     />
-    <p>TBA</p>
+    <blockquote class="epigraph">
+      <p>Writing is thinking. To write well is to think clearly. That’s why it’s so hard.</p>
+      <footer>David McCullough</footer>
+    </blockquote>
+    <p>
+      The quote above is why this blog exists: I don’t really understand something until I’ve
+      tried to write it down clearly, and the trying is where most of the learning happens. That’s
+      why this blog is proudly AI free. In an era where words are cheap to generate, the writing is
+      the part I don’t want to skip.
+    </p>
+    <p>
+      I’m Brook Abraha, a Software Engineer with a Mathematics background with a penchant for
+      understanding how things work under the hood.
+    </p>
   </div>
 </Base>
 
@@ -26,5 +39,20 @@ import portrait from '../assets/about/brook.jpg';
     height: auto;
     border-radius: 8px;
     margin: 0 0 1.5rem;
+  }
+  .epigraph {
+    margin: 0 0 2rem;
+    font-style: italic;
+  }
+  .epigraph p {
+    margin: 0;
+  }
+  .epigraph footer {
+    margin-top: 0.4rem;
+    font-style: normal;
+    font-size: 0.9rem;
+  }
+  .epigraph footer::before {
+    content: '— ';
   }
 </style>
