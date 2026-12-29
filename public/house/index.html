@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>House hunt</title><style>
+:root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--soft:#666;--line:#e7e7e7;--accent:#257de0;--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#303030;--accent:#338ced}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 20px 80px}h1{margin:0;font-size:28px}h2{margin:44px 0 12px;font-size:20px}
+h3{margin:0;font-size:18px}h4{margin:20px 0 4px;font-size:14px}a{color:var(--accent)}.muted,.sub,.meta,small{color:var(--soft)}
+.scroll{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.sort td{white-space:nowrap}.sort td:nth-child(2){white-space:normal}
+.n{text-align:right;font-variant-numeric:tabular-nums}th button{all:unset;cursor:pointer;font-weight:600;color:var(--soft)}
+th button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+th[aria-sort=ascending] button::after{content:" ↑"}th[aria-sort=descending] button::after{content:" ↓"}
+.panel,article{background:var(--card);border:1px solid var(--line);border-radius:12px}.panel{padding:8px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:20px;align-items:start}
+article{overflow:hidden}article img{display:block;width:100%;height:230px;object-fit:cover}.in{padding:18px 20px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.score{font-size:24px;font-weight:650}
+.score small{font-size:13px;font-weight:400}.meta{margin:4px 0 12px}
+.tag{white-space:nowrap;color:var(--ink);border-left:4px solid var(--line);padding-left:6px;font-weight:600}
+.tag.visit{border-color:var(--good)}.tag.borderline{border-color:var(--warn)}.tag.pass{border-color:var(--bad)}
+dl div:last-child{grid-column:1/-1}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:0 0 12px}dt{font-size:12px;color:var(--soft)}dd{margin:0;font-weight:550}
+.in>p{margin:6px 0}.bars{margin:16px 0}.bar{display:grid;grid-template-columns:150px 1fr 28px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.bar i{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar b{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:24px 0 20px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:10px 16px;color:var(--soft);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.thoughts{border:1px solid var(--line);border-radius:8px;padding:0 14px 6px;margin:0 0 16px}.thoughts h4{margin-top:12px}
+footer{margin-top:40px}.why-not{display:block;white-space:normal;min-width:150px;color:var(--soft);font-size:13px;padding-left:10px}
+.in>.call{margin:0 0 14px}.sort td:first-child{white-space:normal}
+.why td{white-space:normal;vertical-align:top}.why td:nth-child(n+2){min-width:240px}
+.button{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+@media(max-width:640px){main{padding:20px 14px 60px}.tabs{margin:16px 0}.tabs{gap:0;justify-content:space-between}.tabs button{padding:10px 5px;font-size:13px}
+#considering>.scroll,#visited>.scroll,#rejected>.scroll{display:none}
+#areas .sort td:first-child,#areas .sort th:first-child{position:sticky;left:0;background:var(--page);min-width:118px;z-index:1}
+.why thead{display:none}.why tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.why td{display:block;border:0;padding:2px 0}
+.why td:nth-child(2)::before{content:"For: ";font-weight:600}.why td:nth-child(3)::before{content:"Against: ";font-weight:600}
+.in ul,.in ol,.panel ul,.panel ol{padding-left:20px}}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<h1>House hunt</h1>
+<div class="tabs" role="tablist"><button role="tab" id="tab-areas" aria-controls="areas">Areas</button><button role="tab" id="tab-considering" aria-controls="considering">Considering (2)</button><button role="tab" id="tab-visited" aria-controls="visited">Visited (0)</button><button role="tab" id="tab-rejected" aria-controls="rejected">Rejected (2)</button></div><section role="tabpanel" id="areas" aria-labelledby="tab-areas"><div class="scroll"><table class="sort"><thead><tr><th aria-sort="none"><button>Area</button></th><th aria-sort="none" class=n><button>Order</button></th><th aria-sort="none" class=n><button>Sold at £750k or less</button></th><th aria-sort="none" class=n><button>£/sq ft</button></th><th aria-sort="none" class=n><button>Growth a year</button></th><th aria-sort="none" class=n><button>Charing Cross</button></th><th aria-sort="none" class=n><button>Meron's family</button></th><th aria-sort="none" class=n><button>Brook's family</button></th><th aria-sort="none" class=n><button>Family average</button></th></tr></thead><tbody><tr><td data-v="N3 Finchley Central"><a href="#n3-finchley-central">N3 Finchley Central</a></td><td class="n" data-v="1.0">1</td><td class="n" data-v="26.0"><strong>26%</strong> <small>14 of 53</small></td><td class="n" data-v="687.0">£687</td><td class="n" data-v="1.8">1.8%</td><td class="n" data-v="45.0">45 min</td><td class="n" data-v="47.0">47 min</td><td class="n" data-v="28.0">28 min</td><td class="n" data-v="37.5">37.5 min</td></tr><tr><td data-v="N12 North Finchley"><a href="#n12-north-finchley">N12 North Finchley</a></td><td class="n" data-v="2.0">2</td><td class="n" data-v="25.0"><strong>25%</strong> <small>36 of 142</small></td><td class="n" data-v="656.0">£656</td><td class="n" data-v="2.0">2%</td><td class="n" data-v="50.0">50 min</td><td class="n" data-v="51.0">51 min</td><td class="n" data-v="31.0">31 min</td><td class="n" data-v="41.0">41 min</td></tr><tr><td data-v="NW7 Mill Hill"><a href="#nw7-mill-hill">NW7 Mill Hill</a></td><td class="n" data-v="3.0">3</td><td class="n" data-v="37.0"><strong>37%</strong> <small>59 of 158</small></td><td class="n" data-v="604.0">£604</td><td class="n" data-v="1.6">1.6%</td><td class="n" data-v="49.0">49 min</td><td class="n" data-v="46.0">46 min</td><td class="n" data-v="33.0">33 min</td><td class="n" data-v="39.5">39.5 min</td></tr><tr><td data-v="N2 East Finchley"><a href="#n2-east-finchley">N2 East Finchley</a></td><td class="n" data-v="4.0">4</td><td class="n" data-v="53.0"><strong>53%</strong> <small>10 of 19</small></td><td class="n" data-v="684.0">£684</td><td class="n" data-v="0.3">0.3%</td><td class="n" data-v="42.0">42 min</td><td class="n" data-v="47.0">47 min</td><td class="n" data-v="23.0">23 min</td><td class="n" data-v="35.0">35 min</td></tr><tr><td data-v="NW2 Dollis Hill and Gladstone Park"><a href="#nw2-dollis-hill-and-gladstone-park">NW2 Dollis Hill and Gladstone Park</a></td><td class="n" data-v="5.0">5</td><td class="n" data-v="31.0"><strong>31%</strong> <small>21 of 68</small></td><td class="n" data-v="625.0">£625</td><td class="n" data-v="1.0">1%</td><td class="n" data-v="45.0">45 min</td><td class="n" data-v="29.0">29 min</td><td class="n" data-v="50.0">50 min</td><td class="n" data-v="39.5">39.5 min</td></tr><tr><td data-v="N11 Bounds Green"><a href="#n11-bounds-green">N11 Bounds Green</a></td><td class="n" data-v="6.0">6</td><td class="n" data-v="43.0"><strong>43%</strong> <small>32 of 74</small></td><td class="n" data-v="686.0">£686</td><td class="n" data-v="1.0">1%</td><td class="n" data-v="47.0">47 min</td><td class="n" data-v="50.0">50 min</td><td class="n" data-v="35.0">35 min</td><td class="n" data-v="42.5">42.5 min</td></tr><tr><td data-v="NW2 Brent Cross and Golders Green borders"><a href="#nw2-brent-cross-and-golders-green-borders">NW2 Brent Cross and Golders Green borders</a></td><td class="n" data-v="7.0">7</td><td class="n" data-v="42.0"><strong>42%</strong> <small>11 of 26</small></td><td class="n" data-v="656.0">£656</td><td class="n" data-v="2.1">2.1%</td><td class="n" data-v="44.0">44 min</td><td class="n" data-v="26.0">26 min</td><td class="n" data-v="41.0">41 min</td><td class="n" data-v="33.5">33.5 min</td></tr><tr><td data-v="N4 Finsbury Park"><a href="#n4-finsbury-park">N4 Finsbury Park</a></td><td class="n" data-v="8.0">8</td><td class="n" data-v="11.0"><strong>11%</strong> <small>6 of 55</small></td><td class="n" data-v="718.0">£718</td><td class="n" data-v="1.7">1.7%</td><td class="n" data-v="41.0">41 min</td><td class="n" data-v="43.0">43 min</td><td class="n" data-v="30.0">30 min</td><td class="n" data-v="36.5">36.5 min</td></tr><tr><td data-v="N8 Hornsey"><a href="#n8-hornsey">N8 Hornsey</a></td><td class="n" data-v="8.0">8</td><td class="n" data-v="18.0"><strong>18%</strong> <small>10 of 55</small></td><td class="n" data-v="692.0">£692</td><td class="n" data-v="2.6">2.6%</td><td class="n" data-v="43.0">43 min</td><td class="n" data-v="44.0">44 min</td><td class="n" data-v="31.0">31 min</td><td class="n" data-v="37.5">37.5 min</td></tr><tr><td data-v="NW11 Golders Green"><a href="#nw11-golders-green">NW11 Golders Green</a></td><td class="n" data-v="8.0">8</td><td class="n" data-v="15.0"><strong>15%</strong> <small>5 of 33</small></td><td class="n" data-v="620.0">£620</td><td class="n" data-v="1.1">1.1%</td><td class="n" data-v="40.0">40 min</td><td class="n" data-v="31.0">31 min</td><td class="n" data-v="42.0">42 min</td><td class="n" data-v="36.5">36.5 min</td></tr><tr><td data-v="NW9 Colindale"><a href="#nw9-colindale">NW9 Colindale</a></td><td class="n" data-v="11.0">11</td><td class="n" data-v="92.0"><strong>92%</strong> <small>134 of 145</small></td><td class="n" data-v="525.0">£525</td><td class="n" data-v="1.6">1.6%</td><td class="n" data-v="50.0">50 min</td><td class="n" data-v="41.0">41 min</td><td class="n" data-v="54.0">54 min</td><td class="n" data-v="47.5">47.5 min</td></tr></tbody></table></div>
+<h2>For and against</h2>
+<div class="scroll"><table class="why"><thead><tr><th>Area</th><th>For</th><th>Against</th></tr></thead><tbody><tr><td><a href="#n3-finchley-central">N3 Finchley Central</a></td><td>Excellent primary where children do much better than expected (Manorside), quicker than North Finchley to Charing Cross and both families</td><td>Fewer houses come up, and the streets near Manorside need a bus to Finchley Central Tube station</td></tr><tr><td><a href="#n12-north-finchley">N12 North Finchley</a></td><td>Plenty of houses sell in budget, good non-faith primaries, walkable to Woodside Park Tube station</td><td>Joint slowest to Charing Cross, big Tally Ho building plan</td></tr><tr><td><a href="#nw7-mill-hill">NW7 Mill Hill</a></td><td>Green and suburban, lots sells in budget, lower price per sq ft, a very strong primary on the Broadway side</td><td>Slow into central London, and noise from the M1, A1 and railway in places</td></tr><tr><td><a href="#n2-east-finchley">N2 East Finchley</a></td><td>Green, settled and residential, quickest to Brook&#x27;s family, among the quickest to Charing Cross, good primary</td><td>Very few houses come up, weakest price growth, some streets close to the North Circular</td></tr><tr><td><a href="#nw2-dollis-hill-and-gladstone-park">NW2 Dollis Hill and Gladstone Park</a></td><td>Large park, near Dollis Hill Tube station (Jubilee line), quick to Meron&#x27;s family, a good primary with places to spare</td><td>Slow to Brook&#x27;s family, modest price growth, few shops near the park</td></tr><tr><td><a href="#n11-bounds-green">N11 Bounds Green</a></td><td>A good share sells in budget, strong non-faith primary, near Alexandra Park</td><td>Among the slowest to Meron&#x27;s family and second longest family average, about 14 min walk to the nearest Tube station, modest price growth</td></tr><tr><td><a href="#nw2-brent-cross-and-golders-green-borders">NW2 Brent Cross and Golders Green borders</a></td><td>Quickest to Meron&#x27;s family, shortest average trip to both families, a good share sells in budget</td><td>Weakest primaries, often a bus to the Tube station, few sales, and 6,700 homes planned nearby</td></tr><tr><td><a href="#n4-finsbury-park">N4 Finsbury Park</a></td><td>Among the quickest to Charing Cross, near the park and Stroud Green</td><td>Smallest share sold in budget, highest price per sq ft, busier and more urban, nearest schools not checked</td></tr><tr><td><a href="#n8-hornsey">N8 Hornsey</a></td><td>Best price growth, closest to Crouch End</td><td>Little sells in budget, and primaries are mixed</td></tr><tr><td><a href="#nw11-golders-green">NW11 Golders Green</a></td><td>Quickest to Charing Cross, quick to Meron&#x27;s family, lower price per sq ft than its neighbours</td><td>Little sells in budget, slow to Brook&#x27;s family, modest price growth, schools not checked</td></tr><tr><td><a href="#nw9-colindale">NW9 Colindale</a></td><td>By far the cheapest, so budget is no problem</td><td>Longest average trip to both families, lots of new flats, slow to Charing Cross, less green and settled</td></tr></tbody></table></div>
+<h2>More detail</h2>
+<div class="panel"><details id="area-order"><summary>Why this order</summary><p>This is a judgement, not a calculated score. In rough order of importance:</p>
+<ol>
+<li><strong>Budget:</strong> how many 3-bed-size houses sell for £750k or less.</li>
+<li><strong>Commute:</strong> time into central London, and whether the station is walkable.</li>
+<li><strong>Primary schools:</strong> results, and the chance of a place without being Catholic.</li>
+<li><strong>Feel:</strong> green, residential and settled. This is the least certain until we've walked the areas.</li>
+<li><strong>Family:</strong> the average trip to both families.</li>
+<li><strong>Price growth:</strong> past growth, and big building plans nearby.</li>
+</ol>
+<p><strong>Closest calls</strong></p>
+<ul>
+<li><strong>Finchley Central and North Finchley:</strong> Finchley Central is quicker to get to everywhere that matters. North Finchley has far more houses in budget.</li>
+<li><strong>East Finchley:</strong> lovely, with a good commute, but few houses come up.</li>
+<li><strong>Golders Green:</strong> its schools haven't been checked yet, so its place could change.</li>
+</ul></details><details><summary>About the numbers</summary><ul>
+<li><strong>Sales:</strong> freehold houses of 85 m² or more, about 3-bed size, sold in the last 24 months in the parts of each area being considered.</li>
+<li><strong>Growth:</strong> per m², before inflation.</li>
+<li><strong>Travel times:</strong> door to door by public transport at 8:30 on a weekday, averaged over three streets where houses sold for £750k or less.</li>
+<li><strong>Meron's family and Brook's family:</strong> measured to their own postcodes in Swiss Cottage and Highgate. Family average is the mean of the two.</li>
+</ul></details><details id="n3-finchley-central"><summary>N3 Finchley Central</summary><ul>
+<li><strong>Primary school:</strong> Manorside. 77% of children reach the expected standard (62% nationally). In 2026 the last place went to a family about 0.39 miles away.</li>
+<li><strong>Streets to watch:</strong> Squires Lane, Montpelier Road, Long Lane, Howcroft Crescent, Nether Street, Lichfield Grove.</li>
+<li><strong>Worth knowing:</strong> the streets nearest Manorside need a bus to the Tube station.</li>
+</ul></details><details id="n12-north-finchley"><summary>N12 North Finchley</summary><ul>
+<li><strong>Primary schools:</strong> Moss Hall (77% reach the expected standard, 62% nationally) and Northside (66%). In 2026 the last places went to families 0.46 and 0.38 miles away.</li>
+<li><strong>Streets to watch:</strong> Moss Hall Grove, Grange Avenue, Horsham Avenue, Petworth Road, Granville Road, Mayfield Avenue.</li>
+<li><strong>Worth knowing:</strong> about 855 homes, in buildings of up to 21 storeys, are proposed at Tally Ho. No decision found yet.</li>
+</ul></details><details id="nw7-mill-hill"><summary>NW7 Mill Hill</summary><ul>
+<li><strong>Primary schools:</strong> near Mill Hill Broadway, Courtland (96% reach the expected standard, 62% nationally) and The Orion (79%). Near Mill Hill East, Dollis (62%).</li>
+<li><strong>Streets to watch:</strong> near Mill Hill East, Engel Park, Bittacy Rise, Devonshire Road and Oakhampton Road. Near the Broadway, Hale Drive, Ellesmere Avenue, Fernside Avenue and Hale Grove Gardens.</li>
+<li><strong>Worth knowing:</strong> Mill Hill East is a Tube station (Northern line). Mill Hill Broadway is a Thameslink train station.</li>
+</ul></details><details id="n2-east-finchley"><summary>N2 East Finchley</summary><ul>
+<li><strong>Primary school:</strong> Martin. 70% reach the expected standard (62% nationally).</li>
+<li><strong>Streets to watch:</strong> Brownswell Road, New Trinity Road.</li>
+<li><strong>Worth knowing:</strong> this is the northern end. Houses nearer East Finchley Tube station are mostly over budget.</li>
+</ul></details><details id="nw2-dollis-hill-and-gladstone-park"><summary>NW2 Dollis Hill and Gladstone Park</summary><ul>
+<li><strong>Primary schools:</strong> Gladstone Park (72% reach the expected standard, 62% nationally), which had spare places in 2026, and Mora (69%).</li>
+<li><strong>Streets to watch:</strong> Dollis Hill Avenue, Gladstone Park Gardens, Dollis Hill Lane, Mora Road, Burnley Road.</li>
+<li><strong>Worth knowing:</strong> south of the park has the quicker commute.</li>
+</ul></details><details id="n11-bounds-green"><summary>N11 Bounds Green</summary><ul>
+<li><strong>Primary school:</strong> Bowes. 81% reach the expected standard (62% nationally), and it was rated Outstanding in every category in January 2025.</li>
+<li><strong>Streets to watch:</strong> Highworth Road, Evesham Road.</li>
+</ul></details><details id="nw2-brent-cross-and-golders-green-borders"><summary>NW2 Brent Cross and Golders Green borders</summary><ul>
+<li><strong>Primary schools:</strong> Childs Hill (57% reach the expected standard, 62% nationally) and Claremont (52%).</li>
+<li><strong>Worth knowing:</strong> 6,700 homes are planned at Brent Cross Town, which brings new shops and parks but also years of building.</li>
+<li><strong>House we're considering:</strong> <a href="#cleveland-gardens-nw2-91695183">Cleveland Gardens NW2</a>.</li>
+</ul></details><details id="n4-finsbury-park"><summary>N4 Finsbury Park</summary><ul>
+<li><strong>Streets to watch:</strong> Roseberry Gardens, Rutland Gardens, Chesterfield Gardens. £765k-£795k has bought roughly 1,020-1,290 sq ft.</li>
+<li><strong>Worth knowing:</strong> this is the Harringay side. Many streets are nearer Harringay Green Lanes or Manor House stations than Finsbury Park.</li>
+</ul></details><details id="n8-hornsey"><summary>N8 Hornsey</summary><ul>
+<li><strong>Worth knowing:</strong> £800k doesn't go far here, but it's the closest to Crouch End.</li>
+</ul></details><details id="nw11-golders-green"><summary>NW11 Golders Green</summary><ul>
+<li><strong>Streets to watch:</strong> Hamilton Road, Brookside Road, Montpelier Rise.</li>
+<li><strong>Worth knowing:</strong> this is the side near Brent Cross Tube station. The rest of Golders Green is mostly far over budget.</li>
+</ul></details><details id="nw9-colindale"><summary>NW9 Colindale</summary><ul>
+<li><strong>Primary school:</strong> The Orion. 79% reach the expected standard (62% nationally).</li>
+<li><strong>Worth knowing:</strong> thousands of new homes are planned, which could hold prices back.</li>
+</ul></details></div></section><section role="tabpanel" id="considering" aria-labelledby="tab-considering"><div class="scroll"><table class="sort"><thead><tr><th aria-sort="none"><button>Property</button></th><th aria-sort="none"><button>Area</button></th><th aria-sort="none" class=n><button>Price</button></th><th aria-sort="none" class=n><button>Beds</button></th><th aria-sort="none" class=n><button>Baths</button></th><th aria-sort="none" class=n><button>Sq ft</button></th><th aria-sort="none" class=n><button>£/sq ft</button></th><th aria-sort="none" class=n><button>Station walk</button></th><th aria-sort="none" class=n><button>Meron's family</button></th><th aria-sort="none" class=n><button>Brook's family</button></th><th aria-sort="none" class=n><button>Score</button></th><th aria-sort="none"><button>Verdict</button></th></tr></thead><tbody><tr><td data-v="Cleveland Gardens NW2 (91695183)"><a href="#cleveland-gardens-nw2-91695183">Cleveland Gardens NW2</a></td><td data-v="NW2 Brent Cross and Golders Green borders">NW2 Brent Cross and Golders Green borders</td><td class="n" data-v="750000.0">£750,000</td><td class="n" data-v="3.0">3</td><td class="n" data-v="4.0">4</td><td class="n" data-v="1504.0">1,504</td><td class="n" data-v="499.0">£499</td><td class="n" data-v="20.0">20 min</td><td class="n" data-v="26.0">26 min</td><td class="n" data-v="39.0">39 min</td><td class="n" data-v="71.0"><strong>71</strong></td><td data-v="visit"><span class="tag visit">✓ Visit</span><span class="why-not">Lots of finished house for the money, if the paperwork is right</span></td></tr><tr><td data-v="Nether Street N12 (93095157)"><a href="#nether-street-n12-93095157">Nether Street N12</a></td><td data-v="N12 North Finchley">N12 North Finchley</td><td class="n" data-v="750000.0">£750,000</td><td class="n" data-v="3.0">3</td><td class="n" data-v="1.1">1 + toilet</td><td class="n" data-v="1353.0">1,353</td><td class="n" data-v="554.0">£554</td><td class="n" data-v="12.0">12 min</td><td class="n" data-v="53.0">53 min</td><td class="n" data-v="32.0">32 min</td><td class="n" data-v="70.0"><strong>70</strong></td><td data-v="visit"><span class="tag visit">✓ Visit</span><span class="why-not">Good schools and a fair price, if the work is only cosmetic</span></td></tr></tbody></table></div><div class="cards"><article id="cleveland-gardens-nw2-91695183"><img src="photos/91695183.jpg" alt="Front of Cleveland Gardens NW2"><div class="in">
+<header><h3>Cleveland Gardens NW2</h3><span class="score">71<small>/100</small></span></header>
+<p class="meta">NW2 Brent Cross and Golders Green borders · <a href="https://www.rightmove.co.uk/properties/91695183">View listing</a></p><p class="call"><span class="tag visit">✓ Visit</span>: Lots of finished house for the money, if the paperwork is right</p>
+<dl><div><dt>Price</dt><dd>£750,000</dd></div><div><dt>Beds / baths</dt><dd>3 / 4</dd></div><div><dt>Size</dt><dd>1,504 sq ft</dd></div><div><dt>£/sq ft</dt><dd>£499</dd></div><div><dt>Tenure</dt><dd>freehold</dd></div><div><dt>EPC</dt><dd>C</dd></div><div><dt>Meron's family</dt><dd>26 min</dd></div><div><dt>Brook's family</dt><dd>39 min</dd></div><div><dt>Station</dt><dd>Golders Green, 20 min walk</dd></div></dl><p><strong>For:</strong> 1,504 sq ft at £499/sq ft, freshly done, quick to Meron&#x27;s family</p><p><strong>Against:</strong> Used to be two flats, average schools, 20 min walk or a bus to Golders Green Tube station</p><p><strong>Next:</strong> Ask Winkworth for the planning and completion paperwork</p><details><summary>More detail</summary><ul>
+<li><strong>Price:</strong> £499 per sq ft. Similar-sized houses nearby sold for about £649 per sq ft.</li>
+<li><strong>Layout:</strong> a very large living room, a kitchen/diner and three doubles. The garden is modest, about 8 x 7m.</li>
+<li><strong>Condition:</strong> recently redecorated. Some listing photos are computer-staged.</li>
+<li><strong>Primary schools:</strong> Childs Hill (0.42 miles) and Claremont (0.28 miles). Both are below the national average for results.</li>
+<li><strong>Getting around:</strong> the trip into central London usually starts with a bus to Golders Green Tube station.</li>
+<li><strong>To check:</strong> it used to be two flats, so ask for proof that the change back, the extension and the loft were approved. It has also been for sale since August 2026.</li>
+</ul><h4>Score</h4><div class="bars"><div class="bar" title="Value: 8 out of 10, worth 25% of the score"><span>Value <small>25%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Commute: 7 out of 10, worth 20% of the score"><span>Commute <small>20%</small></span><i><b style="width:70%"></b></i><em>7</em></div><div class="bar" title="Space and light: 8 out of 10, worth 15% of the score"><span>Space and light <small>15%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Primary schools: 5 out of 10, worth 15% of the score"><span>Primary schools <small>15%</small></span><i><b style="width:50%"></b></i><em>5</em></div><div class="bar" title="Condition: 8 out of 10, worth 10% of the score"><span>Condition <small>10%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Feel of street: 5 out of 10, worth 5% of the score"><span>Feel of street <small>5%</small></span><i><b style="width:50%"></b></i><em>5</em></div><div class="bar" title="Family: 8 out of 10, worth 5% of the score"><span>Family <small>5%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Price growth: 5 out of 10, worth 5% of the score"><span>Price growth <small>5%</small></span><i><b style="width:50%"></b></i><em>5</em></div></div></details>
+</div></article><article id="nether-street-n12-93095157"><img src="photos/93095157.jpg" alt="Front of Nether Street N12"><div class="in">
+<header><h3>Nether Street N12</h3><span class="score">70<small>/100</small></span></header>
+<p class="meta">N12 North Finchley · <a href="https://www.rightmove.co.uk/properties/93095157">View listing</a></p><p class="call"><span class="tag visit">✓ Visit</span>: Good schools and a fair price, if the work is only cosmetic</p>
+<dl><div><dt>Price</dt><dd>£750,000</dd></div><div><dt>Beds / baths</dt><dd>3 / 1 + toilet</dd></div><div><dt>Size</dt><dd>1,353 sq ft</dd></div><div><dt>£/sq ft</dt><dd>£554</dd></div><div><dt>Tenure</dt><dd>freehold</dd></div><div><dt>EPC</dt><dd>D</dd></div><div><dt>Meron's family</dt><dd>53 min</dd></div><div><dt>Brook's family</dt><dd>32 min</dd></div><div><dt>Station</dt><dd>Woodside Park (Northern), 12 min walk</dd></div></dl><p><strong>For:</strong> Big period house, strong non-faith primaries, 12 min walk to Woodside Park Tube station, 17m garden</p><p><strong>Against:</strong> Looks dated, one bathroom, Tally Ho building plans</p><p><strong>Next:</strong> Brook to call Martyn Gerrard and book a viewing</p><details><summary>Before the viewing</summary><p>Agent: Martyn Gerrard, North Finchley, 020 8445 2222, ref
+NFI260183. Go in daylight. Allow 30-40 minutes, plus a walk round the streets.</p>
+<p><strong>The question to answer:</strong> is the work only cosmetic, or is there a rewire,
+roof or damp problem behind it?</p>
+<h3>Ask first</h3>
+<ol>
+<li>When was it last rewired, and is there an electrical certificate?</li>
+<li>How old is the roof, and has it leaked or been repaired?</li>
+<li>How old is the boiler, and when was it last serviced?</li>
+<li>Any history of damp, subsidence or insurance claims?</li>
+<li>Why was it cut from £800,000? Has a sale fallen through, and did a survey
+   find anything?</li>
+</ol>
+<h3>Then ask</h3>
+<ol start="6">
+<li>How long has it been on the market, and have there been any offers?</li>
+<li>Why are the owners selling, and how quickly do they want to move?</li>
+<li>Has any work been done without planning or building control sign-off?</li>
+<li>Is there any service charge, shared access or restriction on the title?</li>
+<li>Did next door need planning permission for their loft, and does it have a
+    bathroom?</li>
+<li>What is happening with the Tally Ho plans, and will Nether Street be closed
+    there?</li>
+<li>Which fixtures are staying?</li>
+</ol>
+<h3>Look at</h3>
+<ul>
+<li><strong>Electrics:</strong> fuse board (modern switches or old fuses), number and age of
+  sockets.</li>
+<li><strong>Damp:</strong> stains, bubbling paint, musty smell, fresh paint in one patch.
+  Check the bay windows, chimney breasts, behind furniture and the back kitchen.</li>
+<li><strong>Cracks:</strong> wider than a pound coin edge (about 3mm), diagonal, or around
+  the bays and where the back part joins the house.</li>
+<li><strong>Roof:</strong> from across the road, slipped tiles or a sagging line. Ask to see
+  into the loft: daylight, damp, height for a conversion.</li>
+<li><strong>Windows:</strong> open a few. Draughts, rot, single or double glazing.</li>
+<li><strong>Water:</strong> run the shower and a tap together to check pressure.</li>
+<li><strong>Main bedroom:</strong> could a shower room fit along the bathroom wall?</li>
+<li><strong>Kitchen:</strong> 2.38m wide. Would it work day to day, or need opening up?</li>
+<li><strong>Garden:</strong> faces roughly north-east, so note where the sun is.</li>
+<li><strong>Noise:</strong> stand in the front bedroom with the window shut, then open.</li>
+<li><strong>Phone signal</strong> in the back rooms.</li>
+</ul>
+<h3>Outside</h3>
+<ul>
+<li>Time the walk to Woodside Park station, and try West Finchley too.</li>
+<li>Walk past Northside Primary and Moss Hall.</li>
+<li>See how hard it is to park, and ask what a permit costs.</li>
+<li>Knock on a neighbour's door if it feels right: what is the street like?</li>
+</ul>
+<h3>Before comparing notes</h3>
+<p>Each give it an overall 1-5, then say what you liked, what bothered you, and
+whether you'd buy it. Think about space, condition, the street and
+neighbourhood, and getting there.</p></details><details><summary>More detail</summary><ul>
+<li><strong>Price:</strong> £554 per sq ft, about level with its street. A similar house, 93 Nether Street, sold for £785,000 in March 2026.</li>
+<li><strong>Layout:</strong> three proper doubles, three receptions and a 17 x 6.5m garden. The kitchen is narrow but opens into the back reception.</li>
+<li><strong>Condition:</strong> original stained glass, staircase and high ceilings. The kitchen, decor and carpets look dated in the photos.</li>
+<li><strong>Primary schools:</strong> Northside (0.17 miles) and Moss Hall (0.35 miles). Both are within the distances that got a place in 2026.</li>
+<li><strong>Getting around:</strong> about 38 minutes to Oxford Circus.</li>
+<li><strong>To check:</strong> the age of the electrics and roof, and what the Tally Ho building plans mean for the street.</li>
+</ul><h4>Score</h4><div class="bars"><div class="bar" title="Value: 7 out of 10, worth 25% of the score"><span>Value <small>25%</small></span><i><b style="width:70%"></b></i><em>7</em></div><div class="bar" title="Commute: 7 out of 10, worth 20% of the score"><span>Commute <small>20%</small></span><i><b style="width:70%"></b></i><em>7</em></div><div class="bar" title="Space and light: 8 out of 10, worth 15% of the score"><span>Space and light <small>15%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Primary schools: 8 out of 10, worth 15% of the score"><span>Primary schools <small>15%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Condition: 6 out of 10, worth 10% of the score"><span>Condition <small>10%</small></span><i><b style="width:60%"></b></i><em>6</em></div><div class="bar" title="Feel of street: 6 out of 10, worth 5% of the score"><span>Feel of street <small>5%</small></span><i><b style="width:60%"></b></i><em>6</em></div><div class="bar" title="Family: 6 out of 10, worth 5% of the score"><span>Family <small>5%</small></span><i><b style="width:60%"></b></i><em>6</em></div><div class="bar" title="Price growth: 5 out of 10, worth 5% of the score"><span>Price growth <small>5%</small></span><i><b style="width:50%"></b></i><em>5</em></div></div></details>
+</div></article></div></section><section role="tabpanel" id="visited" aria-labelledby="tab-visited"><p class="muted">Nothing visited yet.</p></section><section role="tabpanel" id="rejected" aria-labelledby="tab-rejected"><div class="scroll"><table class="sort"><thead><tr><th aria-sort="none"><button>Property</button></th><th aria-sort="none"><button>Area</button></th><th aria-sort="none" class=n><button>Price</button></th><th aria-sort="none" class=n><button>Beds</button></th><th aria-sort="none" class=n><button>Baths</button></th><th aria-sort="none" class=n><button>Sq ft</button></th><th aria-sort="none" class=n><button>£/sq ft</button></th><th aria-sort="none" class=n><button>Station walk</button></th><th aria-sort="none" class=n><button>Meron's family</button></th><th aria-sort="none" class=n><button>Brook's family</button></th><th aria-sort="none" class=n><button>Score</button></th><th aria-sort="none"><button>Verdict</button></th></tr></thead><tbody><tr><td data-v="The Causeway N2 (164795285)"><a href="#the-causeway-n2-164795285">The Causeway N2</a></td><td data-v="N2 East Finchley">N2 East Finchley</td><td class="n" data-v="775000.0">£775,000</td><td class="n" data-v="3.0">3</td><td class="n" data-v="2.1">2 + toilet</td><td class="n" data-v="1249.0">1,249</td><td class="n" data-v="621.0">£621</td><td class="n" data-v="7.0">7 min</td><td class="n" data-v="42.0">42 min</td><td class="n" data-v="16.0">16 min</td><td class="n" data-v="74.0"><strong>74</strong></td><td data-v="pass"><span class="tag pass">✕ No</span><span class="why-not">£1,500 a year service charge</span></td></tr><tr><td data-v="Lower Strand NW9 (91283217)"><a href="#lower-strand-nw9-91283217">Lower Strand NW9</a></td><td data-v="NW9 Colindale">NW9 Colindale</td><td class="n" data-v="395000.0">£395,000</td><td class="n" data-v="3.0">3</td><td class="n" data-v="1.0">1</td><td class="n" data-v="951.0">951</td><td class="n" data-v="415.0">£415</td><td class="n" data-v="13.0">13 min</td><td class="n" data-v="42.0">42 min</td><td class="n" data-v="46.0">46 min</td><td class="n" data-v="56.0"><strong>56</strong></td><td data-v="borderline"><span class="tag pass">✕ No</span><span class="why-not">Weaker area, small and very dated inside</span></td></tr></tbody></table></div><div class="cards"><article id="the-causeway-n2-164795285"><img src="photos/164795285.jpg" alt="Front of The Causeway N2"><div class="in">
+<header><h3>The Causeway N2</h3><span class="score">74<small>/100</small></span></header>
+<p class="meta">N2 East Finchley · <a href="https://www.rightmove.co.uk/properties/164795285">View listing</a></p><p class="call"><span class="tag pass">✕ No</span>: £1,500 a year service charge</p>
+<dl><div><dt>Price</dt><dd>£775,000</dd></div><div><dt>Beds / baths</dt><dd>3 / 2 + toilet</dd></div><div><dt>Size</dt><dd>1,249 sq ft</dd></div><div><dt>£/sq ft</dt><dd>£621</dd></div><div><dt>Tenure</dt><dd>freehold</dd></div><div><dt>EPC</dt><dd>-</dd></div><div><dt>Meron's family</dt><dd>42 min</dd></div><div><dt>Brook's family</dt><dd>16 min</dd></div><div><dt>Station</dt><dd>East Finchley (Northern), 7 min walk</dd></div></dl><p><strong>For:</strong> 7 min walk to East Finchley Tube station, recently refurbished, three real doubles</p><p><strong>Against:</strong> £1,500 a year service charge, small garden, flat prices since 2017</p><details><summary>More detail</summary><ul>
+<li><strong>Price:</strong> £621 per sq ft, about level with similar houses in the same development.</li>
+<li><strong>Layout:</strong> three proper doubles, two shower rooms and a utility room. The garden is small.</li>
+<li><strong>Condition:</strong> recently refurbished.</li>
+<li><strong>Service charge:</strong> £1,500 a year, even though it's freehold, and it can go up.</li>
+</ul><h4>Score</h4><div class="bars"><div class="bar" title="Value: 6 out of 10, worth 25% of the score"><span>Value <small>25%</small></span><i><b style="width:60%"></b></i><em>6</em></div><div class="bar" title="Commute: 9 out of 10, worth 20% of the score"><span>Commute <small>20%</small></span><i><b style="width:90%"></b></i><em>9</em></div><div class="bar" title="Space and light: 8 out of 10, worth 15% of the score"><span>Space and light <small>15%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Primary schools: 7 out of 10, worth 15% of the score"><span>Primary schools <small>15%</small></span><i><b style="width:70%"></b></i><em>7</em></div><div class="bar" title="Condition: 8 out of 10, worth 10% of the score"><span>Condition <small>10%</small></span><i><b style="width:80%"></b></i><em>8</em></div><div class="bar" title="Feel of street: 7 out of 10, worth 5% of the score"><span>Feel of street <small>5%</small></span><i><b style="width:70%"></b></i><em>7</em></div><div class="bar" title="Family: 9 out of 10, worth 5% of the score"><span>Family <small>5%</small></span><i><b style="width:90%"></b></i><em>9</em></div><div class="bar" title="Price growth: 4 out of 10, worth 5% of the score"><span>Price growth <small>5%</small></span><i><b style="width:40%"></b></i><em>4</em></div></div></details>
+</div></article><article id="lower-strand-nw9-91283217"><img src="photos/91283217.jpg" alt="Front of Lower Strand NW9"><div class="in">
+<header><h3>Lower Strand NW9</h3><span class="score">56<small>/100</small></span></header>
+<p class="meta">NW9 Colindale · <a href="https://www.rightmove.co.uk/properties/91283217">View listing</a></p><p class="call"><span class="tag pass">✕ No</span>: Weaker area, small and very dated inside</p>
+<dl><div><dt>Price</dt><dd>£395,000</dd></div><div><dt>Beds / baths</dt><dd>3 / 1</dd></div><div><dt>Size</dt><dd>951 sq ft</dd></div><div><dt>£/sq ft</dt><dd>£415</dd></div><div><dt>Tenure</dt><dd>freehold</dd></div><div><dt>EPC</dt><dd>D</dd></div><div><dt>Meron's family</dt><dd>42 min</dd></div><div><dt>Brook's family</dt><dd>46 min</dd></div><div><dt>Station</dt><dd>Colindale (Northern), 13 min walk</dd></div></dl><p><strong>For:</strong> Cheap at £415/sq ft, cut to £395k, freehold, 13 min walk to Colindale Tube station</p><p><strong>Against:</strong> Very dated inside, weak price growth, one bathroom, smaller than wanted</p><details><summary>More detail</summary><ul>
+<li><strong>Price:</strong> cheap overall, but normal for the streets around it.</li>
+<li><strong>Layout:</strong> two doubles and a narrow single bedroom.</li>
+<li><strong>Condition:</strong> very dated inside.</li>
+<li><strong>Sale:</strong> by tender, with a £1,950 fee for the buyer.</li>
+</ul><h4>Score</h4><div class="bars"><div class="bar" title="Value: 7 out of 10, worth 25% of the score"><span>Value <small>25%</small></span><i><b style="width:70%"></b></i><em>7</em></div><div class="bar" title="Commute: 7 out of 10, worth 20% of the score"><span>Commute <small>20%</small></span><i><b style="width:70%"></b></i><em>7</em></div><div class="bar" title="Space and light: 5 out of 10, worth 15% of the score"><span>Space and light <small>15%</small></span><i><b style="width:50%"></b></i><em>5</em></div><div class="bar" title="Primary schools: 5 out of 10, worth 15% of the score"><span>Primary schools <small>15%</small></span><i><b style="width:50%"></b></i><em>5</em></div><div class="bar" title="Condition: 4 out of 10, worth 10% of the score"><span>Condition <small>10%</small></span><i><b style="width:40%"></b></i><em>4</em></div><div class="bar" title="Feel of street: 3 out of 10, worth 5% of the score"><span>Feel of street <small>5%</small></span><i><b style="width:30%"></b></i><em>3</em></div><div class="bar" title="Family: 5 out of 10, worth 5% of the score"><span>Family <small>5%</small></span><i><b style="width:50%"></b></i><em>5</em></div><div class="bar" title="Price growth: 3 out of 10, worth 5% of the score"><span>Price growth <small>5%</small></span><i><b style="width:30%"></b></i><em>3</em></div></div></details>
+</div></article></div></section><footer class="muted">Updated 29 December 2026. Scores are out of 100, by Claude. Family times are by public transport at 8:30 on a weekday.</footer></main><script>
+document.querySelectorAll('table.sort').forEach(t=>t.querySelectorAll('th').forEach((th,i)=>th.querySelector('button').onclick=()=>{
+  const up=th.getAttribute('aria-sort')==='descending',body=t.tBodies[0];
+  t.querySelectorAll('th').forEach(x=>x.setAttribute('aria-sort','none'));th.setAttribute('aria-sort',up?'ascending':'descending');
+  [...body.rows].sort((a,b)=>{const x=a.cells[i].dataset.v,y=b.cells[i].dataset.v;
+    if(!x||!y)return x?-1:y?1:0;const d=isNaN(x)||isNaN(y)?x.localeCompare(y):x-y;return up?d:-d}).forEach(r=>body.append(r))}));
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const pick=id=>tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+  document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+tabs.forEach((t,i)=>{t.onclick=()=>{pick(t.getAttribute('aria-controls'));history.replaceState(null,'','#'+t.getAttribute('aria-controls'))};
+  t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}}});
+const show=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1)),p=e&&e.closest('[role=tabpanel]');
+  pick(p?p.id:'areas');if(e&&e!==p){if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView()}};
+addEventListener('hashchange',show);show();
+</script></body></html>
